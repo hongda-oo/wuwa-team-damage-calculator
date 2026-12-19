@@ -36,6 +36,39 @@ export const STABILITY_PROTOCOL_RULES = {
   pointsPerKill: 4000,
 } as const;
 
+/**
+ * Stamina system (体力): each character's number of allowed uses this cycle
+ * depends on which team position (1/2/3) they're slotted into, with one
+ * exception per cycle. Confirmed so far, exact numbers/exceptions TBD from user:
+ *   - position 1: 1 use
+ *   - position 2: 1 use, EXCEPT one specific character per cycle gets 2 uses
+ *   - position 3: 2 uses
+ *
+ * NOTE: if stamina is tracked per-character (not per-team), team-optimizer and
+ * round-scheduler may need to be solved jointly rather than in two independent
+ * stages — which character ends up in which round's team affects what's left
+ * in the stamina pool for every other round. Don't assume the two-stage split
+ * holds until this is confirmed with real numbers.
+ */
+export type TeamPosition = 1 | 2 | 3;
+
+export interface StaminaBudget {
+  position: TeamPosition;
+  /** Usually derived from position, but overridden for the cycle's 2-stamina position-2 character */
+  maxUses: number;
+}
+
+export interface StaminaException {
+  characterName: string;
+  position: TeamPosition;
+  maxUses: number;
+}
+
+export interface StaminaConfig {
+  defaultUsesByPosition: Record<TeamPosition, number>;
+  exceptions: StaminaException[];
+}
+
 export interface RoundConfig {
   round: number; // 1-10 for Singularity Expansion
   bossId: string;
@@ -48,6 +81,7 @@ export interface MatrixCycleConfig {
   bosses: MatrixBoss[];
   /** Only populated for Singularity Expansion planning; filled in by the user. */
   rounds: RoundConfig[];
+  stamina: StaminaConfig;
 }
 
 export function loadMatrixConfig(_path: string): MatrixCycleConfig {

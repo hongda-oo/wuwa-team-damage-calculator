@@ -13,15 +13,22 @@ export interface ScheduledRound {
  * HP (round 1-10, user-supplied each cycle for Singularity Expansion), decides
  * which team goes into which round and in what order.
  *
- * OPEN QUESTION (blocks picking the right algorithm — need an answer before this
- * can be implemented for real): in Singularity Expansion, can the same team be
- * reused across multiple rounds, or does each round need a distinct team the way
- * Stability Protocol works (max 3 teams, no character reuse except healer)? That
- * changes this from "assignment problem" (distinct teams -> distinct rounds) to
- * "greedy per-round pick" (one team, reused, against escalating HP) — different
- * algorithms, so don't guess, confirm first.
+ * CONFIRMED (2026-12): reuse is governed by a per-character stamina budget
+ * (see matrix-data's StaminaConfig), not a simple "reuse whole team or not":
+ *   - position 1 characters: 1 use this cycle
+ *   - position 2: 1 use, except one specific character per cycle gets 2
+ *   - position 3: 2 uses
+ * Exact numbers/exceptions still TBD from the user before this can be
+ * implemented for real.
  *
- * TODO: implement once (a) the reuse-rule question above is answered, and
+ * ARCHITECTURE NOTE: because stamina is tracked per-character, not per-team,
+ * this probably can't stay a clean two-stage pipeline (team-optimizer picks
+ * fixed teams, then this module just orders them). Which character goes into
+ * which round's team affects what's left in the pool for every other round, so
+ * team composition and round assignment likely need to be solved jointly. Revisit
+ * the team-optimizer/round-scheduler split once the full stamina rules are in.
+ *
+ * TODO: implement once (a) full stamina numbers are provided, and
  * (b) team-optimizer.findOptimalTeams is real.
  */
 export function scheduleRounds(
