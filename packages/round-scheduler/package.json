@@ -1,0 +1,20 @@
+{
+  "name": "@wuwacalc/round-scheduler",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@wuwacalc/team-optimizer": "*",
+    "@wuwacalc/matrix-data": "*"
+  },
+  "devDependencies": {
+    "typescript": "~5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
