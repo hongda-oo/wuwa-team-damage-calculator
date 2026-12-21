@@ -34,9 +34,9 @@ let request = VNRecognizeTextRequest { request, error in
     }
 }
 request.recognitionLevel = .accurate
-request.usesLanguageCorrection = false
-// Wuthering Waves UI is commonly read in either English or Simplified Chinese.
-request.recognitionLanguages = ["en-US", "zh-Hans"]
+request.usesLanguageCorrection = true
+// Try Chinese first since this screenshot is in Simplified Chinese.
+request.recognitionLanguages = ["zh-Hans", "en-US"]
 
 let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
 try? handler.perform([request])

@@ -1,0 +1,13 @@
+{
+  "characterName": "清宵",
+  "element": "气动",
+  "level": 90,
+  "finalStats": {
+    "hp": 14860.0,
+    "atk": 2932.0,
+    "def": 1112.0,
+    "energyRegen": 119.2,
+    "critRate": 91.1,
+    "critDmg": 312.6
+  }
+}

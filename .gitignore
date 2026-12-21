@@ -6,3 +6,8 @@ target/
 # Real matrix config has live, frequently-changing data from the user — keep the
 # schema example in git, not the real file.
 matrix-config.json
+
+# Real screenshots may contain the player's account feature code / personal
+# game data — never commit these. Only the parsed JSON records (no account
+# info) belong in the repo.
+apps/desktop/src-tauri/ocr/samples/
